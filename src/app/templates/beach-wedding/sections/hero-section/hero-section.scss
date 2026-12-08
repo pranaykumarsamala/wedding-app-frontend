@@ -6,7 +6,7 @@
 .wedding-hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 1064 / 790;
+  aspect-ratio: 1064 / 650;
   background-image: url('/assets/beach-images/Scripted_Landing.webp');
   background-size: 100% 100%;
   background-position: center;
@@ -18,16 +18,16 @@
 
 .curved-text {
   position: absolute;
-  top: 20%;
+  top: 17%;
   left: 20.5%;
   width: 15%;
   height: auto;
   overflow: visible;
-  transform: rotate(14deg);
+  transform: rotate(3deg);
   text {
     fill: #024a93;
     font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
+    font-size: 21px;
     font-weight: 600;
     letter-spacing: 1px;
   }
@@ -37,8 +37,8 @@
 
 .couple-names {
   position: absolute;
-  top: 14.5%;
-  left: 18%;
+  top: 12.5%;
+  left: 13%;
   width: 63%;
   display: flex;
   align-items: center;
@@ -46,7 +46,7 @@
   gap: clamp(8px, 2vw, 25px);
   color: #024a93;
   font-family: 'Achilleus Script', cursive;
-  font-size: clamp(45px, 180px, 195px);
+  font-size: clamp(45px, 13vw, 195px);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -59,28 +59,84 @@
   }
 }
 
-/* Tablet Responsive */
+/* Large Desktop: 1440px+ */
+
+@media (min-width: 1440px) {
+  .curved-text {
+    top: 15%;
+    left: 13%;
+    width: 20%;
+    text {
+      font-size: 21px;
+      letter-spacing: 1.2px;
+    }
+  }
+  .couple-names {
+    font-size: clamp(150px, 13vw, 195px);
+  }
+}
+
+/* Laptop: 1021px–1439px */
+
+@media (min-width: 1021px) and (max-width: 1439px) {
+  .curved-text {
+    top: 16%;
+    left: 11%;
+    width: 23%;
+    text {
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+  }
+  .couple-names {
+    font-size: clamp(100px, 12vw, 170px);
+  }
+}
+
+/* Tablet: 769px–1020px */
+
+@media (min-width: 769px) and (max-width: 1020px) {
+  .curved-text {
+    top: 20%;
+    left: 13%;
+    width: 21%;
+    text {
+      font-size: 17px;
+      letter-spacing: 0.8px;
+    }
+  }
+  .couple-names {
+    top: 15%;
+    left: 12%;
+    width: 75%;
+    font-size: clamp(75px, 12vw, 120px);
+    gap: 10px;
+  }
+}
+
+/* Mobile: 481px–768px */
 
 @media (max-width: 768px) {
   .curved-text {
-    top: 22%;
-    left: 11%;
+    top: 18%;
+    left: 14%;
     width: 23%;
+    transform: rotate(15deg);
     text {
       font-size: 16px;
       letter-spacing: 0.7px;
     }
   }
   .couple-names {
-    top: 23%;
-    left: 17%;
-    width: 67%;
-    font-size: clamp(40px, 9vw, 72px);
+    top: 16%;
+    left: 10%;
+    width: 68%;
+    font-size: clamp(40px, 12vw, 94px);
     gap: 10px;
   }
 }
 
-/* Mobile Responsive */
+/* Mobile: 361px–480px */
 
 @media (max-width: 480px) {
   .wedding-hero {
@@ -101,11 +157,10 @@
     width: 85%;
     font-size: clamp(30px, 15.5vw, 51px);
     gap: 5px;
-    transform: rotate(348deg);
   }
 }
 
-/* Small Mobile */
+/* Small Mobile: 360px and below */
 
 @media (max-width: 360px) {
   .curved-text {
@@ -117,10 +172,10 @@
     }
   }
   .couple-names {
-    top: 13%;
-    left: 10%;
+    top: 11%;
+    left: 11%;
     width: 75%;
-    font-size: 41px;
+    font-size: 45px;
     gap: 4px;
   }
 }

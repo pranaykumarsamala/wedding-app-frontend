@@ -1,0 +1,202 @@
+.legal-page {
+    min-height: 100vh;
+    color: #0d0000;
+    background-color: #f7f3e8;
+    .container {
+        padding: 0;
+    }
+    .legal-sidebar {
+        padding: 25px 25px;
+    }
+    .sidebar-content {
+        position: sticky;
+        top: 25px;
+    }
+    .sidebar-label {
+        font-size: 14px;
+        letter-spacing: 3px;
+        color: #3e000c;
+        margin-bottom: 13px;
+    }
+    .legal-navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        a {
+            font-size: 15px;
+            font-weight: 400;
+            color: #806b65;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            &:hover,
+            &.active {
+                color: #3e000c;
+                font-weight: 600;
+            }
+        }
+    }
+    .sidebar-note {
+        max-width: 155px;
+        margin-top: 27px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #806b65;
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+    .legal-main {
+        padding: 21px 55px 60px;
+    }
+    .legal-content {
+        width: 100%;
+        max-width: 620px;
+    }
+    // Header
+    .legal-header {
+        margin-bottom: 26px;
+        h1 {
+            font-family: 'Pavot', sans-serif;
+            font-size: clamp(30px, 3.7vw, 55px);
+            font-weight: 700;
+            font-size: clamp(38px, 5.7vw, 84px);
+            line-height: 1.15;
+            margin: 0 0 14px;
+            color: #3e000c;
+        }
+        .legal-description {
+            // max-width: 440px;
+            font-size: 18px;
+            // line-height: 1.55;
+            color: #514c4a;
+            margin-bottom: 5px;
+        }
+        .effective-date {
+            font-size: 13px;
+            color: #998b83;
+            margin: 0;
+        }
+    }
+    // Policy sections
+    .policy-section {
+        margin-bottom: 28px;
+        h2 {
+            font-family: 'Proxima Nova';
+            font-size: 29px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #3e000c;
+            margin-bottom: 13px;
+        }
+        ul,
+        ol {
+            padding-left: 15px;
+            margin: 0;
+            li {
+                font-size: 16px;
+                line-height: 1.5;
+                color: #0d0000;
+                padding-left: 1px;
+                margin-bottom: 10px;
+            }
+        }
+        .policy-subsection {
+            margin-bottom: 15px;
+            h3 {
+                font-size: 17px;
+                font-weight: 500;
+                color: #3e000c;
+                margin-bottom: 10px;
+            }
+            p {
+                font-size: 16px;
+                line-height: 1.55;
+                color: #0d0000;
+                margin: 0;
+            }
+        }
+    }
+}
+
+// Tablet responsive
+@media (max-width: 991px) {
+    .legal-page {
+        .legal-sidebar {
+            padding: 22px 18px;
+        }
+        .legal-main {
+            padding: 22px 25px 45px;
+        }
+        .legal-content {
+            max-width: 100%;
+        }
+    }
+}
+
+// Mobile responsive
+@media (max-width: 767px) {
+    .legal-page {
+        .legal-sidebar {
+            display: none;
+        }
+        .legal-main {
+            width: 100%;
+            padding: 25px 20px 40px;
+        }
+        .legal-content {
+            max-width: 100%;
+        }
+        .sidebar-content {
+            position: static;
+        }
+        .sidebar-label {
+            margin-bottom: 12px;
+        }
+        .legal-navigation {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            a {
+                font-size: 15px;
+            }
+        }
+        .sidebar-note {
+            display: none;
+        }
+        .legal-main {
+            padding: 25px 20px 40px;
+        }
+        .legal-header {
+            margin-bottom: 24px;
+            h1 {
+                font-size: 34px;
+            }
+            .legal-description {
+                font-size: 15px;
+            }
+        }
+        .policy-section {
+            margin-bottom: 24px;
+            h2 {
+                font-size: 20px;
+            }
+            ul,
+            ol {
+                padding-left: 19px;
+                li {
+                    font-size: 14px;
+                    line-height: 1.6;
+                }
+            }
+            .policy-subsection {
+                h3 {
+                    font-size: 17px;
+                }
+                p {
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+}

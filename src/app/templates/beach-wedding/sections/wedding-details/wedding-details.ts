@@ -15,30 +15,44 @@ export class WeddingDetails implements OnInit, OnDestroy {
   ];
 
   currentIndex = 0;
+  isChanging = false;
 
-  autoSlide: ReturnType<typeof setInterval> | undefined;
+  autoSlide?: ReturnType<typeof setInterval>;
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.startAutoSlide();
   }
 
-  startAutoSlide() {
+  startAutoSlide(): void {
+    this.stopAutoSlide();
+
     this.autoSlide = setInterval(() => {
-      this.nextSlide();
+      this.nextSlide(false);
     }, 3000);
   }
 
-  nextSlide() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
-
-  prevSlide() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
-
-  ngOnDestroy() {
+  stopAutoSlide(): void {
     if (this.autoSlide) {
       clearInterval(this.autoSlide);
+      this.autoSlide = undefined;
     }
+  }
+
+  nextSlide(resetTimer = true): void {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+
+    if (resetTimer) {
+      this.startAutoSlide();
+    }
+  }
+
+  prevSlide(): void {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+
+    this.startAutoSlide();
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoSlide();
   }
 }

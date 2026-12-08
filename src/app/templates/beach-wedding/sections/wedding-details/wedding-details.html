@@ -1,7 +1,7 @@
-<div class="nautical-slider">
-  <!-- Nautical frame image -->
+<div class="nautical-slider container">
+  <!-- Nautical frame -->
   <img
-    src="http://localhost:4200/assets/beach-images/Scripted_Photo%20Scroll.webp"
+    src="assets/beach-images/Scripted_Photo Scroll.webp"
     class="nautical-frame"
     alt="Nautical frame"
   />
@@ -11,11 +11,15 @@
     <div class="image-wrapper">
       <img [src]="images[currentIndex]" alt="Wedding gallery" class="slide-image" />
 
-      <!-- Previous arrow -->
-      <button class="slider-btn prev" (click)="prevSlide()">&#10094;</button>
+      <!-- Previous button -->
+      <button class="slider-btn prev" (click)="prevSlide()" aria-label="Previous image">
+        &#10094;
+      </button>
 
-      <!-- Next arrow -->
-      <button class="slider-btn next" (click)="nextSlide()">&#10095;</button>
+      <!-- Next button -->
+      <button class="slider-btn next" (click)="nextSlide()" aria-label="Next image">
+        &#10095;
+      </button>
     </div>
   </div>
 </div>

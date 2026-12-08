@@ -9,12 +9,15 @@
             <img src="assets/beach-images/Scripted_Divider_02.png" class="w-100" alt="" />
           </div>
           <!-- Countdown Counter -->
-          <h2 class="countdown-timer">00:00:00</h2>
+          <div class="countdown-timer" *ngIf="!isWeddingTime">
+            {{ days }} : {{ hours }} : {{ minutes }}
+          </div>
 
-          <!-- Description -->
-          <p class="countdown-description">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua. Ut enim ad
+          <div *ngIf="isWeddingTime" class="wedding-celebration">🎉 It's Wedding Time! 🎉</div>
+          <p>
+            Let the countdown to forever begin as two hearts come together to celebrate a beautiful
+            bond of love, creating unforgettable memories and starting a wonderful journey of
+            togetherness and happily ever after!
           </p>
         </div>
       </div>
